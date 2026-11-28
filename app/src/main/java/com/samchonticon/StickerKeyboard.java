@@ -1,0 +1,5 @@
+package com.samchonticon;
+import android.inputmethodservice.InputMethodService; import android.view.View; import android.view.inputmethod.InputMethodManager; import android.widget.*;
+public class StickerKeyboard extends InputMethodService {
+ public View onCreateInputView(){ LinearLayout root=new LinearLayout(this); root.setOrientation(1); String[] items={"👍","❤️","🤣","😎","😡","😭","😴","😱","🙇","👋"}; for(int i=0;i<2;i++){LinearLayout row=new LinearLayout(this); for(int j=0;j<5;j++){String s=items[i*5+j]; Button b=new Button(this); b.setText(s); b.setTextSize(24); b.setOnClickListener(v->{if(getCurrentInputConnection()!=null)getCurrentInputConnection().commitText(s,1);}); row.addView(b,new LinearLayout.LayoutParams(0,120,1));} root.addView(row);} Button back=new Button(this); back.setText("⌨ 기존 키보드로 전환"); back.setOnClickListener(v->{if(!switchToPreviousInputMethod())getSystemService(InputMethodManager.class).showInputMethodPicker();}); root.addView(back); return root; }
+}
